@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Squash-and-Stretch Animation</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: url('https://storage.googleapis.com/glide-prod.appspot.com/uploads-v2/n9Cajf1I8WqZMCAGFAN3/pub/d0PZFYM7tMSEPzwWCK63.png') no-repeat center center;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    #animationWrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 130%;
+      max-width: 1080px;
+      height: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      will-change: transform;
+    }
+
+    dotlottie-wc {
+      width: 100%;
+      height: 100%;
+      max-height: 100vh;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <div id="animationWrapper">
+    <dotlottie-wc src="https://lottie.host/e1325806-3726-4da8-9b8a-ab75166ba352/Btz4zUM02V.lottie" autoplay loop speed="1"></dotlottie-wc>
+  </div>
+
+  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
+  <script>
+    const wrapper = document.getElementById('animationWrapper');
+
+    let t = 0;
+
+    // Subtle tilt effect for realism
+    let tiltX = 0;
+    let tiltY = 0;
+    window.addEventListener('deviceorientation', (event) => {
+      tiltX = event.gamma / 10;
+      tiltY = event.beta / 10;
+    });
+
+    function animate() {
+      t += 0.01; // speed of jump
+
+      // Vertical jump: ±20px
+      const verticalOffset = Math.sin(t) * 20;
+
+      // Squash-and-stretch: taller at peak, flatter at bottom
+      const scaleY = 1 + (Math.sin(t) * 0.1); // 10% vertical stretch
+      const scaleX = 1 - (Math.sin(t) * 0.05); // 5% horizontal squash
+
+      wrapper.style.transform = `
+        translate(-50%, calc(-50% + ${verticalOffset}px))
+        rotateY(${tiltX}deg)
+        rotateX(${-tiltY}deg)
+        scaleX(${scaleX})
+        scaleY(${scaleY})
+      `;
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
